@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="/style.css">
+<h2>Products</h2>
+<form method="POST" action="<%= edit ? '/update/' + edit._id : '/add' %>">
+  <% fields.forEach(f => { %>
+    <input name="<%= f %>" placeholder="<%= f %>" value="<%= edit ? edit[f] : '' %>" required>
+  <% }) %>
+  <button><%= edit ? 'Update' : 'Add' %></button>
+</form>
+
+<div class="cards">
+  <% items.forEach(i => { %>
+    <div class="card">
+      <% fields.forEach(f => { %><p><b><%= f %>:</b> <%= i[f] %></p><% }) %>
+      <a href="/?edit=<%= i._id %>">Edit</a>
+<form method="POST" action="/delete/<%= i._id %>" class="inline"><button>Delete</button></form>
+    </div>
+  <% }) %>
+</div>
